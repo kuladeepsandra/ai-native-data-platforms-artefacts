@@ -1,0 +1,16 @@
+{
+  "title": "AI-Native Data Platforms: supplementary artefacts (agent-aware lineage facets, autonomy-gate policy, forensic queries)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>Supplementary material for the article \"Engineering AI-Native Data Platforms: A Reference Architecture and Control-Gated Maturity Model for Agentic Pipelines, Observability, and Governance\" (submitted to IEEE Access, 2026).</p><p>It contains: JSON Schemas for three agent-aware OpenLineage facets; OpenLineage events for the nine change attempts of the evaluation scenario; the autonomy-gate policy in Rego with 39 tests; forensic queries Q1 to Q4; a W3C PROV-O mapping; Fig. 1; and a script that validates the events and runs the queries.</p>",
+  "creators": [
+    {"name": "Sandra, Kuladeep", "affiliation": "Independent Researcher, Austin, TX, USA", "orcid": "0009-0008-3956-2197"},
+    {"name": "Ramesh Kumar, Ashwin", "affiliation": "Independent Researcher, Scottsdale, AZ, USA", "orcid": "0009-0007-3996-6856"},
+    {"name": "Gankidi, Thirupathi", "affiliation": "Independent Researcher, Austin, TX, USA", "orcid": "0009-0005-0883-387X"},
+    {"name": "Bhusanurmath, Kirankumar", "affiliation": "Independent Researcher, Austin, TX, USA", "orcid": "0009-0008-9948-7870"},
+    {"name": "Maganur, Prabhugouda", "affiliation": "Independent Researcher, Austin, TX, USA", "orcid": "0009-0005-0414-0208"}
+  ],
+  "license": "MIT",
+  "keywords": ["agentic AI", "AI governance", "data lineage", "OpenLineage", "policy as code", "Open Policy Agent", "maturity model", "data engineering"],
+  "access_right": "open"
+}

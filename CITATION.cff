@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use these artefacts, please cite the article and this software archive."
+title: "AI-Native Data Platforms: supplementary artefacts (agent-aware lineage facets, autonomy-gate policy, forensic queries)"
+type: software
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+authors:
+  - family-names: Sandra
+    given-names: Kuladeep
+    affiliation: "Independent Researcher, Austin, TX, USA"
+    orcid: "https://orcid.org/0009-0008-3956-2197"
+  - family-names: "Ramesh Kumar"
+    given-names: Ashwin
+    affiliation: "Independent Researcher, Scottsdale, AZ, USA"
+    orcid: "https://orcid.org/0009-0007-3996-6856"
+  - family-names: Gankidi
+    given-names: Thirupathi
+    affiliation: "Independent Researcher, Austin, TX, USA"
+    orcid: "https://orcid.org/0009-0005-0883-387X"
+  - family-names: Bhusanurmath
+    given-names: Kirankumar
+    affiliation: "Independent Researcher, Austin, TX, USA"
+    orcid: "https://orcid.org/0009-0008-9948-7870"
+  - family-names: Maganur
+    given-names: Prabhugouda
+    affiliation: "Independent Researcher, Austin, TX, USA"
+    orcid: "https://orcid.org/0009-0005-0414-0208"
+keywords:
+  - agentic AI
+  - AI governance
+  - data lineage
+  - OpenLineage
+  - policy as code
+  - Open Policy Agent
+  - maturity model
+preferred-citation:
+  type: article
+  title: "Engineering AI-Native Data Platforms: A Reference Architecture and Control-Gated Maturity Model for Agentic Pipelines, Observability, and Governance"
+  journal: "IEEE Access"
+  year: 2026
+  status: submitted
+  authors:
+    - family-names: Sandra
+      given-names: Kuladeep
+    - family-names: "Ramesh Kumar"
+      given-names: Ashwin
+    - family-names: Gankidi
+      given-names: Thirupathi
+    - family-names: Bhusanurmath
+      given-names: Kirankumar
+    - family-names: Maganur
+      given-names: Prabhugouda
