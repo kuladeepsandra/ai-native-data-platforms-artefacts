@@ -16,4 +16,4 @@ Of the paper's 54 references, 7 were retrieved by this search, and 7 of those
 are among the eligible records: [6], [7], [8], [19], [22], [30], [31].
 The remaining references entered through backward and forward snowballing, standards and
 official documents, project repositories (OpenLineage, OpenTelemetry, OPA), and
-methodological sources (Section III).
+methodological sources.

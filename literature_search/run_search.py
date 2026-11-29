@@ -1,4 +1,4 @@
-"""Documented re-run of the database search reported in Section III.
+"""Documented re-run of the database search reported in the article.
 
 Index: OpenAlex (https://openalex.org), which covers arXiv, ACM, IEEE, VLDB/PVLDB and
 other venues searched in the original review. Each query matches the TITLE (OpenAlex

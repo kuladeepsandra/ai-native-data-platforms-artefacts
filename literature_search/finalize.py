@@ -1,4 +1,4 @@
-"""Merge the screening decisions and compute the selection flow reported in Section III.
+"""Merge the screening decisions and compute the selection flow reported in the article.
 
 Reads the stage-1 and stage-2 decision files from screening_batches/, writes
 screening_decisions.csv (one row per record and stage) and flow.md (the counts).
@@ -70,7 +70,7 @@ Of the paper's 54 references, {len(found)} were retrieved by this search, and {l
 are among the eligible records: {", ".join("[" + m["ref"] + "]" for m in cited_included)}.
 The remaining references entered through backward and forward snowballing, standards and
 official documents, project repositories (OpenLineage, OpenTelemetry, OPA), and
-methodological sources (Section III).
+methodological sources.
 """
 open(os.path.join(HERE, "flow.md"), "w", encoding="utf-8").write(flow)
 print(flow)

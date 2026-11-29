@@ -1,11 +1,8 @@
 # AI-Native Data Platforms: supplementary artefacts
 
-Supplementary material for the article
-
-> K. Sandra, A. Ramesh Kumar, T. Gankidi, K. Bhusanurmath, and P. Maganur,
-> "Engineering AI-Native Data Platforms: A Reference Architecture and Control-Gated
-> Maturity Model for Agentic Pipelines, Observability, and Governance," submitted to
-> *IEEE Access*, 2026.
+Supplementary material for the authors' article on governing LLM agents that change
+production data platforms (K. Sandra, A. Ramesh Kumar, T. Gankidi, K. Bhusanurmath, and
+P. Maganur), submitted for publication, 2026.
 
 The repository contains every checkable artefact described in the paper: the three
 agent-aware OpenLineage facets, the events of the evaluation scenario, the autonomy-gate
@@ -16,9 +13,9 @@ policy and its tests, the forensic queries, and a script that executes them.
 | Path | Contents |
 |---|---|
 | `schemas/` | JSON Schemas (Draft 2020-12) for `ainp_agentAction`, `ainp_agentChange`, and `ainp_agentProvenance`, in the OpenLineage custom-facet layout. Also a local stub of the OpenLineage 2-0-2 base facet definitions for offline validation |
-| `events/` | OpenLineage events for every scenario case in Section VIII (c1 to c8b), and one later run of the data job |
+| `events/` | OpenLineage events for every case of the demonstration scenario (c1 to c8b), and one later run of the data job |
 | `probes/` | A deliberately non-compliant event used to show that query Q3 detects violations |
-| `policy/` | The Rego policy of Listing 4 (`agentgate.rego`), its 39 tests, and the registry and catalogue data used by the tests |
+| `policy/` | The Rego autonomy-gate policy (`agentgate.rego`), its 39 tests, and the registry and catalogue data used by the tests |
 | `queries/` | Forensic queries Q1 to Q4 (SQLite JSON functions) |
 | `figures/` | Fig. 1 (vector PDF and PNG) and the script that draws it |
 | `literature_search/` | Documented re-run of the database search (29 Nov 2026): scripts, search log, all fetched and deduplicated records, screening protocol, every screening decision, selection flow (`flow.md`), and the match against the paper's references |
@@ -60,5 +57,5 @@ Results reported in the paper (OPA 1.23.0, SQLite 3.53.4, run 29 November 2026):
 
 ## How to cite
 
-Cite the article above. To cite this software archive, use the DOI on its Zenodo
-record, or see `CITATION.cff`.
+To cite this software archive, use its Zenodo DOI for all versions,
+https://doi.org/10.5281/zenodo.24646200, or see `CITATION.cff`.

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use these artefacts, please cite the article and this software archive."
+message: "If you use these artefacts, please cite this software archive."
 title: "AI-Native Data Platforms: supplementary artefacts (agent-aware lineage facets, autonomy-gate policy, forensic queries)"
 type: software
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-11-29"
 license: MIT
 authors:
@@ -26,6 +26,7 @@ authors:
     given-names: Prabhugouda
     affiliation: "Independent Researcher, Austin, TX, USA"
     orcid: "https://orcid.org/0009-0005-0414-0208"
+doi: "10.5281/zenodo.24646200"
 keywords:
   - agentic AI
   - AI governance
@@ -34,20 +35,3 @@ keywords:
   - policy as code
   - Open Policy Agent
   - maturity model
-preferred-citation:
-  type: article
-  title: "Engineering AI-Native Data Platforms: A Reference Architecture and Control-Gated Maturity Model for Agentic Pipelines, Observability, and Governance"
-  journal: "IEEE Access"
-  year: 2026
-  status: submitted
-  authors:
-    - family-names: Sandra
-      given-names: Kuladeep
-    - family-names: "Ramesh Kumar"
-      given-names: Ashwin
-    - family-names: Gankidi
-      given-names: Thirupathi
-    - family-names: Bhusanurmath
-      given-names: Kirankumar
-    - family-names: Maganur
-      given-names: Prabhugouda

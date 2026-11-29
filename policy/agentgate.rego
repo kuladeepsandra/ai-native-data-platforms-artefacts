@@ -1,4 +1,4 @@
-# Control-gated autonomy policy (Listing 4 of the paper). Fails closed: a
+# Control-gated autonomy policy (as presented in the article). Fails closed: a
 # missing or unknown fact never permits an action. Input field names match
 # the ainp_agentAction and ainp_agentChange facets.
 package agentgate

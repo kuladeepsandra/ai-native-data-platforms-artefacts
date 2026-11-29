@@ -1,8 +1,8 @@
 {
   "title": "AI-Native Data Platforms: supplementary artefacts (agent-aware lineage facets, autonomy-gate policy, forensic queries)",
   "upload_type": "software",
-  "version": "1.1.0",
-  "description": "<p>Supplementary material for the article \"Engineering AI-Native Data Platforms: A Reference Architecture and Control-Gated Maturity Model for Agentic Pipelines, Observability, and Governance\" (submitted to IEEE Access, 2026).</p><p>It contains: JSON Schemas for three agent-aware OpenLineage facets; OpenLineage events for the nine change attempts of the evaluation scenario; the autonomy-gate policy in Rego with 39 tests; forensic queries Q1 to Q4; a W3C PROV-O mapping; Fig. 1; a script that validates the events and runs the queries; and the documented literature search (OpenAlex query log, deduplicated records, two-stage screening protocol and every screening decision) behind Section III.</p>",
+  "version": "1.1.1",
+  "description": "<p>Supplementary material for the authors' article on governing LLM agents that change production data platforms (submitted for publication, 2026).</p><p>It contains: JSON Schemas for three agent-aware OpenLineage facets; OpenLineage events for the nine change attempts of the demonstration scenario; the autonomy-gate policy in Rego with 39 tests; forensic queries Q1 to Q4; a W3C PROV-O mapping; the architecture figure; a script that validates the events and runs the queries; and the documented literature search (OpenAlex query log, deduplicated records, two-stage screening protocol and every screening decision).</p>",
   "creators": [
     {
       "name": "Sandra, Kuladeep",
