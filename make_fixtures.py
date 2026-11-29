@@ -332,6 +332,13 @@ def main():
     t("tainted_nonprod_write_escalates", 'agentgate.decision == "escalate"', policy_input(n2, False))
     s8 = copy.deepcopy(by["c8a"]); s8["asset"] = "finance.fct_revenue"
     t("tainted_steward_annotation_on_high_risk_escalates", 'agentgate.decision == "escalate"', policy_input(s8, False))
+    # Intended rule: an L3+ Steward may annotate a catalogue entry of any risk tier, including high,
+    # when its context is untainted (an annotation changes metadata, not data). Every other
+    # high-risk write escalates to the owner. This test pins that rule.
+    s9 = copy.deepcopy(by["c8a"]); s9["asset"] = "finance.fct_revenue"
+    s9["context"] = [{"label": "system", "source": "gateway:system-prompt/steward@2.0"},
+                     {"label": "platform_metadata", "source": "catalog:finance.fct_revenue"}]
+    t("untainted_steward_annotation_on_high_risk_permits", 'agentgate.decision == "permit"', policy_input(s9, False))
     x = policy_input(c1, True); del x["validation"]
     t("approval_without_validation_escalates", 'agentgate.decision == "escalate"', x)
 
