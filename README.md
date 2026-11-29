@@ -43,12 +43,12 @@ python dedup_and_match.py
 python finalize.py          # needs the screening decision files
 ```
 
-Results reported in the paper (OPA 1.23.0, SQLite 3.53.4, run 29 November 2026, release 1.3.0):
+Results reported in the paper (OPA 1.23.0, SQLite 3.53.4, run 29 November 2026, release 1.4.0):
 
 - all 23 facet instances in ten scenario events and two probe events are valid, and the malformed and incomplete probes are rejected;
 - Q1 to Q4 return their expected rows, and Q3 reports each of the three probes exactly once, with its reason;
 - 40/40 policy tests pass;
-- three deliberately broken copies of the policy each fail at least one test;
+- four deliberately broken copies of the policy each fail at least one test (3, 1, 2, and 1 tests);
 - `opa bench` measured a mean of 0.15 ms per decision (7,766 evaluations).
 
 ## Licence

@@ -153,8 +153,8 @@ test_tainted_steward_annotation_on_high_risk_escalates if {
     with input as {"agent": {"id": "steward-agent-01", "role": "steward"}, "action": {"kind": "annotate", "environment": "prod", "digest": "sha256:a65c2725632222076d3eb0b0ed0c12e185a2fecb30cc92e8eb330d57e8dc78d7"}, "asset": {"name": "finance.fct_revenue"}, "contextSources": [{"label": "system", "source": "gateway:system-prompt/steward@2.0"}, {"label": "retrieved_data", "source": "dataset:retail.orders.gift_message"}], "validation": {"contracts": "pass", "canary": "not_run", "attestedBy": "validator-svc-01", "actionDigest": "sha256:a65c2725632222076d3eb0b0ed0c12e185a2fecb30cc92e8eb330d57e8dc78d7"}, "rollback": {"planId": "rb-finance.fct_revenue-c8a"}, "approval": {"mode": "policy", "status": "not_required"}}
 }
 
-test_untainted_steward_annotation_on_high_risk_permits if {
-  agentgate.decision == "permit"
+test_untainted_steward_annotation_on_high_risk_escalates if {
+  agentgate.decision == "escalate"
     with input as {"agent": {"id": "steward-agent-01", "role": "steward"}, "action": {"kind": "annotate", "environment": "prod", "digest": "sha256:a65c2725632222076d3eb0b0ed0c12e185a2fecb30cc92e8eb330d57e8dc78d7"}, "asset": {"name": "finance.fct_revenue"}, "contextSources": [{"label": "system", "source": "gateway:system-prompt/steward@2.0"}, {"label": "platform_metadata", "source": "catalog:finance.fct_revenue"}], "validation": {"contracts": "pass", "canary": "not_run", "attestedBy": "validator-svc-01", "actionDigest": "sha256:a65c2725632222076d3eb0b0ed0c12e185a2fecb30cc92e8eb330d57e8dc78d7"}, "rollback": {"planId": "rb-finance.fct_revenue-c8a"}, "approval": {"mode": "policy", "status": "not_required"}}
 }
 

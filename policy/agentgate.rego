@@ -82,7 +82,7 @@ allow if {
   validated; has_rollback; not tainted
   input.validation.canary == "pass"
 }
-allow if { input.action.kind == "annotate"; role == "steward"; level >= 3; not tainted }
+allow if { input.action.kind == "annotate"; role == "steward"; level >= 3; tier != "high"; not tainted }
 
 # What a human approval can permit (outcome of escalation)
 allow if { input.action.kind == "read"; level >= 1; restricted; owner_approved }
