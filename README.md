@@ -21,6 +21,7 @@ policy and its tests, the forensic queries, and a script that executes them.
 | `policy/` | The Rego policy of Listing 4 (`agentgate.rego`), its 39 tests, and the registry and catalogue data used by the tests |
 | `queries/` | Forensic queries Q1 to Q4 (SQLite JSON functions) |
 | `figures/` | Fig. 1 (vector PDF and PNG) and the script that draws it |
+| `literature_search/` | Documented re-run of the database search (29 Nov 2026): scripts, search log, all fetched and deduplicated records, screening protocol, every screening decision, selection flow (`flow.md`), and the match against the paper's references |
 | `prov_o_mapping.md` | Full W3C PROV-O reading of the facets |
 | `make_fixtures.py` | Generates the events, policy tests, and policy data from one set of case definitions |
 | `run_checks.py` | Validates the events against the schemas, checks policy-input names, runs Q1 to Q4, and writes `results.md` |
@@ -36,6 +37,12 @@ python make_fixtures.py     # regenerate events, policy tests, and policy data
 python run_checks.py        # schema validation, name check, queries Q1-Q4 -> results.md
 opa check --strict policy   # policy syntax check
 opa test policy -v          # 39 policy tests
+
+# literature search (needs internet access to api.openalex.org)
+cd literature_search
+python run_search.py        # re-runs the search; counts change as OpenAlex grows
+python dedup_and_match.py
+python finalize.py          # needs the screening decision files
 ```
 
 Results reported in the paper (OPA 1.23.0, SQLite 3.53.4, run 29 November 2026):
