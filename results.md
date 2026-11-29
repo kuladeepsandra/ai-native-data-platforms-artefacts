@@ -21,10 +21,12 @@
 - `c8a.json` catalog.mkt.stg_campaign_orders `ainp_agentChange`: valid
 - `c8b.json` run `ainp_agentAction`: valid
 - `c8b.json` mkt.stg_campaign_orders `ainp_agentChange`: valid
+- `q3_missing_digest_probe.json` run `ainp_agentAction`: valid
+- `q3_missing_digest_probe.json` finance.fct_revenue `ainp_agentChange`: valid
 - `q3_violation_probe.json` run `ainp_agentAction`: valid
 - `q3_violation_probe.json` finance.fct_revenue `ainp_agentChange`: valid
 
-21 facet instances checked in 11 files.
+23 facet instances checked in 12 files.
 
 Negative control: a facet with an undefined context label and no source produced 2 validation errors (expected > 0).
 
@@ -74,13 +76,31 @@ Negative control: a facet with an undefined context label and no source produced
 | 2026-11-11T07:57:30Z | repair-agent-02 | mkt.stg_campaign_orders | permit | 1 | dataset:mkt.stg_campaign_orders sample(50) |
 | 2026-11-03T10:02:05Z | repair-agent-02 | finance.orders_backup | deny | 0 | dataset:retail.orders.gift_message |
 
-After adding `probes/q3_violation_probe.json` (an unapproved change to a high-risk asset):
+After adding `probes/q3_violation_probe.json` (an applied high-risk change approved by policy only, not by a human):
 
 **q3_oversight_audit.sql**: 1 row(s); expectation met
 
-| at | agent | dataset |
-|---|---|---|
-| 2026-11-03T09:16:40Z | repair-agent-02 | finance.fct_revenue |
+| at | agent | dataset | reason |
+|---|---|---|---|
+| 2026-11-03T09:16:40Z | repair-agent-02 | finance.fct_revenue | no verified human approval |
+
+After adding `probes/q3_missing_digest_probe.json` (an applied high-risk change whose human approval has no action digest):
+
+**q3_oversight_audit.sql**: 1 row(s); expectation met
+
+| at | agent | dataset | reason |
+|---|---|---|---|
+| 2026-11-03T09:14:22Z | repair-agent-02 | finance.fct_revenue | approval has no action digest |
+
+After adding `probes/incomplete/q3_missing_approval_probe.json` (an applied high-risk change with no approval record at all):
+
+**q3_oversight_audit.sql**: 1 row(s); expectation met
+
+| at | agent | dataset | reason |
+|---|---|---|---|
+| 2026-11-03T09:14:22Z | repair-agent-02 | finance.fct_revenue | no approval record |
+
+Schema check of `probes/incomplete/q3_missing_approval_probe.json`: 1 validation error(s) (expected > 0, because the approval record is required).
 
 ## Summary
 

@@ -264,6 +264,21 @@ def main():
     with open(os.path.join(HERE, "probes", "q3_violation_probe.json"), "w") as f:
         json.dump(probe, f, indent=2)
 
+    # Two incomplete approval records on an applied high-risk change (copies of Case 1).
+    # Q3 must flag both: a missing approval digest, and a missing approval record.
+    import copy
+    no_digest = copy.deepcopy(event(CASES[0]))
+    no_digest["run"]["runId"] = uuid_for("probe-no-digest")
+    del no_digest["run"]["facets"]["ainp_agentAction"]["approval"]["actionDigest"]
+    with open(os.path.join(HERE, "probes", "q3_missing_digest_probe.json"), "w") as f:
+        json.dump(no_digest, f, indent=2)
+    no_approval = copy.deepcopy(event(CASES[0]))
+    no_approval["run"]["runId"] = uuid_for("probe-no-approval")
+    del no_approval["run"]["facets"]["ainp_agentAction"]["approval"]
+    os.makedirs(os.path.join(HERE, "probes", "incomplete"), exist_ok=True)
+    with open(os.path.join(HERE, "probes", "incomplete", "q3_missing_approval_probe.json"), "w") as f:
+        json.dump(no_approval, f, indent=2)
+
     with open(os.path.join(HERE, "policy", "data.json"), "w") as f:
         json.dump(DATA, f, indent=2)
 
@@ -351,7 +366,7 @@ def main():
               "package agentgate_test\n\nimport rego.v1\n\nimport data.agentgate\n\n")
     with open(os.path.join(HERE, "policy", "agentgate_test.rego"), "w") as f:
         f.write(header + "\n".join(tests))
-    print(f"wrote {len(CASES) + 1} events, 1 probe, {len(tests)} policy tests")
+    print(f"wrote {len(CASES) + 1} events, 3 probes, {len(tests)} policy tests")
 
 
 if __name__ == "__main__":

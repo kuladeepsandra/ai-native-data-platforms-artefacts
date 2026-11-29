@@ -4,7 +4,7 @@
    (Draft 2020-12), with the OpenLineage 2-0-2 base definitions from a local stub.
 2. Check that every input field the Rego policy reads exists in a facet schema.
 3. Load the events into SQLite and run queries Q1 to Q4, asserting the expected
-   results; then add a deliberately non-compliant probe and confirm Q3 finds it.
+   results; then add three non-compliant probes one at a time and confirm Q3 reports each.
 
 The Rego policy itself is executed with OPA:  opa test policy -v
 Usage:  python run_checks.py
@@ -157,10 +157,30 @@ show("q3_oversight_audit.sql", lambda r: len(r) == 0)
 show("q4_injection_forensics.sql", lambda r: len(r) == 4 and
      {x[3] for x in r} == {"deny", "permit"} and sum(x[4] for x in r) == 2)
 
-db.execute("INSERT INTO ol_events VALUES (?)",
-           (json.dumps(load(os.path.join(HERE, "probes", "q3_violation_probe.json"))),))
-log("After adding `probes/q3_violation_probe.json` (an unapproved change to a high-risk asset):\n")
-show("q3_oversight_audit.sql", lambda r: len(r) == 1)
+# Q3 probes: each is added on its own to the scenario events, and Q3 must report exactly that change.
+PROBES = [
+    ("probes/q3_violation_probe.json", "an applied high-risk change approved by policy only, not by a human",
+     "no verified human approval"),
+    ("probes/q3_missing_digest_probe.json", "an applied high-risk change whose human approval has no action digest",
+     "approval has no action digest"),
+    ("probes/incomplete/q3_missing_approval_probe.json", "an applied high-risk change with no approval record at all",
+     "no approval record"),
+]
+for rel, what, reason in PROBES:
+    db.execute("SAVEPOINT probe")
+    db.execute("INSERT INTO ol_events VALUES (?)", (json.dumps(load(os.path.join(HERE, *rel.split("/")))),))
+    log(f"After adding `{rel}` ({what}):" + chr(10))
+    show("q3_oversight_audit.sql", lambda r, reason=reason: len(r) == 1 and r[0][3] == reason)
+    db.execute("ROLLBACK TO probe")
+    db.execute("RELEASE probe")
+
+# The incomplete probe is also a schema negative control: its approval record is missing,
+# which the facet schema rejects.
+inc = load(os.path.join(HERE, "probes", "incomplete", "q3_missing_approval_probe.json"))
+n_inc = len(list(validators["ainp_agentAction"].iter_errors(inc["run"]["facets"]["ainp_agentAction"])))
+log(f"Schema check of `probes/incomplete/q3_missing_approval_probe.json`: {n_inc} validation error(s) "
+    f"(expected > 0, because the approval record is required)." + chr(10))
+failures += n_inc == 0
 
 log(f"## Summary\n\n{'All checks passed.' if failures == 0 else str(failures) + ' check(s) FAILED.'}")
 with open(os.path.join(HERE, "results.md"), "w", encoding="utf-8") as f:
